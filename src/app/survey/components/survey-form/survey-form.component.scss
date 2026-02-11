@@ -1,0 +1,14 @@
+.survey-card {
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+}
+
+@media (max-width: 576px) {
+  .survey-card {
+    margin: 0 0.5rem;
+  }
+}
+
+.card-title {
+  font-weight: 600;
+}

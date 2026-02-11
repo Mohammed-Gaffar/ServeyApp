@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-center py-4">
+  <div class="card survey-card w-100" style="max-width: 720px">
+    <div class="card-body">
+      <h3 class="card-title mb-3">Customer Survey</h3>
+      <p class="text-muted small">Please answer all questions with Yes or No.</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div *ngFor="let q of questions" class="mb-3">
+          <label [for]="q.id" class="form-label">{{ q.text }}</label>
+
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              [id]="q.id + '_yes'"
+              [attr.name]="q.id"
+              [value]="'Yes'"
+              [formControlName]="q.id"
+              aria-label="{{ q.text }} yes"
+            />
+            <label class="form-check-label" [for]="q.id + '_yes'">Yes</label>
+          </div>
+
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              [id]="q.id + '_no'"
+              [attr.name]="q.id"
+              [value]="'No'"
+              [formControlName]="q.id"
+              aria-label="{{ q.text }} no"
+            />
+            <label class="form-check-label" [for]="q.id + '_no'">No</label>
+          </div>
+
+          <div *ngIf="submitted && form.controls[q.id].invalid" class="text-danger small mt-1">
+            This question is required.
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+
+      <div *ngIf="responseSummary" class="mt-4">
+        <h5>Summary</h5>
+        <pre class="small bg-light p-2 rounded">{{ responseSummary | json }}</pre>
+      </div>
+    </div>
+  </div>
+</div>
