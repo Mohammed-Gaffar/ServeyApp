@@ -12,3 +12,27 @@
 .card-title {
   font-weight: 600;
 }
+
+/* Tweak for brand look */
+.card-body {
+  padding: 1.5rem;
+}
+
+.survey-card {
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(15, 23, 36, 0.06);
+}
+
+.form-check-input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.survey-progress .progress-bar {
+  border-radius: 6px;
+}
+
+.option-row .form-check {
+  cursor: pointer;
+}
+

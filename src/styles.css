@@ -22,3 +22,80 @@ body {
   align-items: center;
   justify-content: center;
 }
+
+/* Brand color system (extracted from Saudi Health Council logo) */
+:root {
+  /* Primary: teal/blue tone used for header, primary actions */
+  --shc-primary: #007a8a; /* primary teal/blue */
+  /* Secondary: green accent for highlights */
+  --shc-secondary: #2ea44f; /* accent green */
+
+  /* Neutrals */
+  --shc-bg: #f5f7f9;
+  --shc-surface: #ffffff;
+  --shc-text: #0f1724;
+  --shc-muted: #6b7280;
+
+  /* Bootstrap variable overrides for consistent buttons, etc. */
+  --bs-body-font-family:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --bs-primary: var(--shc-primary);
+  --bs-primary-rgb: 0, 122, 138;
+}
+
+/* Navbar */
+.shc-navbar {
+  background-color: var(--shc-primary);
+  color: #fff;
+}
+.shc-navbar .navbar-brand,
+.shc-navbar .navbar-text {
+  color: #fff;
+}
+.shc-logo {
+  height: 36px;
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+/* Survey card */
+.survey-card {
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(15, 23, 36, 0.06);
+  background: var(--shc-surface);
+}
+
+/* Progress */
+.survey-progress .progress {
+  height: 10px;
+  background-color: rgba(15, 23, 36, 0.06);
+}
+.survey-progress .progress-bar {
+  background-color: var(--shc-secondary);
+}
+
+/* Radio styles: use accent-color for modern browsers */
+input[type='radio'] {
+  accent-color: var(--shc-primary);
+}
+
+/* Make click areas larger */
+.option-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.option-row .form-check {
+  margin: 0;
+}
+
+.shc-submit {
+  background-color: var(--shc-primary);
+  border-color: var(--shc-primary);
+}
+
+@media (max-width: 576px) {
+  .shc-logo {
+    height: 28px;
+  }
+}

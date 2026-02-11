@@ -17,6 +17,18 @@ export class SurveyFormComponent {
   submitted = false;
   responseSummary: { answers: Record<string, string>; submittedAt: string } | null = null;
 
+  get totalQuestions() {
+    return this.questions.length;
+  }
+
+  get answeredCount() {
+    return Object.values(this.form.value).filter((v) => v === 'Yes' || v === 'No').length;
+  }
+
+  get progressPercent() {
+    return Math.round((this.answeredCount / Math.max(1, this.totalQuestions)) * 100);
+  }
+
   constructor(
     private fb: FormBuilder,
     private surveyService: SurveyService,
